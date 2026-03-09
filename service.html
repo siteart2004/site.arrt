@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chat</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, Helvetica, sans-serif;
+}
+
+body{
+    background:linear-gradient(to bottom,#ffffff,#eaf4ff);
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+/* CONTAINER */
+.chat-container{
+    width:350px;
+    height:520px;
+    background:white;
+    border-radius:12px;
+    box-shadow:0 10px 30px rgba(0,0,0,0.2);
+    display:flex;
+    flex-direction:column;
+    overflow:hidden;
+}
+
+/* TOPO IA */
+.chat-header{
+    background:#0066ff;
+    color:white;
+    padding:12px;
+    display:flex;
+    align-items:center;
+    gap:10px;
+}
+
+.chat-header img{
+    width:40px;
+    height:40px;
+    border-radius:50%;
+}
+
+.chat-header .info{
+    display:flex;
+    flex-direction:column;
+    font-size:14px;
+}
+
+.status{
+    font-size:12px;
+    opacity:0.8;
+}
+
+/* AREA CHAT */
+.chat-box{
+    flex:1;
+    padding:15px;
+    overflow-y:auto;
+}
+
+.msg{
+    margin:8px 0;
+}
+
+.user{
+    text-align:right;
+    color:#0066ff;
+}
+
+.bot{
+    text-align:left;
+    color:#333;
+}
+
+/* INPUT */
+.input-area{
+    display:flex;
+    border-top:1px solid #ddd;
+}
+
+input{
+    flex:1;
+    padding:12px;
+    border:none;
+    outline:none;
+}
+
+button{
+    padding:12px;
+    border:none;
+    background:#0066ff;
+    color:white;
+    cursor:pointer;
+}
+</style>
+</head>
+
+<body>
+
+<div class="chat-container">
+
+    <!-- CABEÇALHO IA -->
+    <div class="chat-header">
+        <img src="imagens/Captura de tela 2026-02-16 212231.png">
+        <div class="info">
+            <strong>Arthur Assistente</strong>
+            <span class="status">Online</span>
+        </div>
+    </div>
+
+    <!-- CHAT -->
+    <div class="chat-box" id="chatBox"></div>
+
+    <div class="input-area">
+        <input type="text" id="pergunta" placeholder="Digite sua pergunta">
+        <button onclick="responder()">Enviar</button>
+    </div>
+
+</div>
+
+<script>
+const respostas = {
+    "ola": "Olá! Como posso ajudar?",
+    "horario": "Nosso horário é das 9h às 18h.",
+    "contato": "Você pode usar a página de contato do site.",
+    "servicos": "Oferecemos criação de sites e suporte.",
+    "erro": " Pode me referir qual pagina esta com erro?",
+    "missao":"Criar soluções digitais modernas e intuitivas que facilitem a vida das pessoas e empresas.",
+"missão":"Criar soluções digitais modernas e intuitivas que facilitem a vida das pessoas e empresas."
+
+
+
+
+
+};
+
+function adicionarMensagem(texto, classe){
+    let chat = document.getElementById("chatBox");
+    let msg = document.createElement("div");
+    msg.className = "msg " + classe;
+    msg.innerText = texto;
+    chat.appendChild(msg);
+    chat.scrollTop = chat.scrollHeight;
+}
+
+function responder(){
+    let input = document.getElementById("pergunta");
+    let pergunta = input.value.toLowerCase().trim();
+
+    if(pergunta === "") return;
+
+    adicionarMensagem(pergunta, "user");
+
+    let resposta = respostas[pergunta];
+
+    if(!resposta){
+        resposta = "Não tenho informações suficientes para responder esse tipo de pergunta.";
+    }
+
+    setTimeout(()=> adicionarMensagem(resposta, "bot"), 400);
+
+    input.value = "";
+}
+
+document.getElementById("pergunta").addEventListener("keypress", function(event){
+    if(event.key === "Enter"){
+        responder();
+    }
+});
+</script>
+
+</body>
+</html>

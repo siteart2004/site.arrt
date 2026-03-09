@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Login</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, Helvetica, sans-serif;
+}
+
+body{
+    height:100vh;
+    background:linear-gradient(to bottom,#ffffff,#eaf4ff);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+/* CARD */
+.container{
+    background:white;
+    padding:40px;
+    border-radius:12px;
+    box-shadow:0 10px 30px rgba(0,0,0,0.15);
+    width:320px;
+}
+
+/* TITULO */
+h2{
+    text-align:center;
+    margin-bottom:20px;
+    color:#203a43;
+}
+
+/* INPUTS */
+input{
+    width:100%;
+    padding:12px;
+    margin:8px 0;
+    border-radius:6px;
+    border:1px solid #ccc;
+    font-size:16px;
+}
+
+/* BOTÃO */
+button{
+    width:100%;
+    padding:12px;
+    margin-top:12px;
+    border:none;
+    border-radius:6px;
+    background:#0066ff;
+    color:white;
+    font-size:16px;
+    font-weight:bold;
+    cursor:pointer;
+    transition:.3s;
+}
+
+button:hover{
+    background:#0052cc;
+}
+
+/* LINK TROCAR TELA */
+.switch{
+    text-align:center;
+    margin-top:15px;
+    font-size:14px;
+}
+
+.switch a{
+    color:#0066ff;
+    cursor:pointer;
+    text-decoration:none;
+    font-weight:bold;
+}
+
+/* ESCONDER */
+.hidden{
+    display:none;
+}
+
+.msg{
+    text-align:center;
+    margin-top:10px;
+    font-size:14px;
+    color:red;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- LOGIN -->
+    <div id="loginBox">
+        <h2>Entrar</h2>
+
+        <input type="email" id="loginEmail" placeholder="Email">
+        <input type="password" id="loginSenha" placeholder="Senha">
+
+        <button onclick="login()">Login</button>
+
+        <div class="msg" id="loginMsg"></div>
+
+        <div class="switch">
+            Não tem conta? <a onclick="mostrarCadastro()">Cadastrar</a>
+        </div>
+    </div>
+
+    <!-- CADASTRO -->
+    <div id="cadastroBox" class="hidden">
+        <h2>Cadastrar</h2>
+
+        <input type="text" id="cadNome" placeholder="Nome">
+        <input type="email" id="cadEmail" placeholder="Email">
+        <input type="password" id="cadSenha" placeholder="Senha">
+
+        <button onclick="cadastrar()">Criar Conta</button>
+
+        <div class="msg" id="cadMsg"></div>
+
+        <div class="switch">
+            Já tem conta? <a onclick="mostrarLogin()">Voltar ao login</a>
+        </div>
+    </div>
+
+</div>
+
+<script>
+function mostrarCadastro(){
+    document.getElementById("loginBox").classList.add("hidden");
+    document.getElementById("cadastroBox").classList.remove("hidden");
+}
+
+function mostrarLogin(){
+    document.getElementById("cadastroBox").classList.add("hidden");
+    document.getElementById("loginBox").classList.remove("hidden");
+}
+
+/* SIMULA BANCO LOCAL */
+function cadastrar(){
+    let nome = document.getElementById("cadNome").value;
+    let email = document.getElementById("cadEmail").value;
+    let senha = document.getElementById("cadSenha").value;
+    let msg = document.getElementById("cadMsg");
+
+    if(nome === "" || email === "" || senha === ""){
+        msg.innerText = "Preencha todos os campos!";
+        return;
+    }
+
+    localStorage.setItem("email", email);
+    localStorage.setItem("senha", senha);
+
+    msg.style.color="green";
+    msg.innerText = "Conta criada! Faça login.";
+}
+
+function login(){
+    let email = document.getElementById("loginEmail").value;
+    let senha = document.getElementById("loginSenha").value;
+    let msg = document.getElementById("loginMsg");
+
+    let emailSalvo = localStorage.getItem("email");
+    let senhaSalva = localStorage.getItem("senha");
+
+    if(email === "" || senha === ""){
+        msg.innerText = "Digite email e senha!";
+        return;
+    }
+
+    if(email === emailSalvo && senha === senhaSalva){
+        msg.style.color="green";
+        msg.innerText = "Login realizado!";
+        setTimeout(()=>{
+            window.location.href = "index.html";
+        },1000);
+    }else{
+        msg.innerText = "Email ou senha incorretos!";
+    }
+}
+</script>
+
+</body>
+</html>
